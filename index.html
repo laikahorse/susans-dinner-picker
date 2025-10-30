@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Susan's Dinner Picker</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', sans-serif;
+      text-align: center;
+      padding: 50px;
+      background: linear-gradient(to bottom right, #fff8f0, #ffe4e1);
+    }
+    h1 {
+      font-size: 2.8em;
+      color: #6b4c3b;
+      margin-bottom: 10px;
+    }
+    .icon {
+      font-size: 3em;
+      margin-bottom: 20px;
+    }
+    button {
+      font-size: 1.6em;
+      padding: 15px 40px;
+      background-color: #ffb6b9;
+      color: #fff;
+      border: none;
+      border-radius: 30px;
+      box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+      cursor: pointer;
+      transition: background-color 0.3s ease;
+    }
+    button:hover {
+      background-color: #ff9aa2;
+    }
+    #result {
+      font-size: 1.8em;
+      margin-top: 40px;
+      color: #4a4a4a;
+      opacity: 0;
+      transition: opacity 0.6s ease;
+    }
+    #result.show {
+      opacity: 1;
+    }
+  </style>
+</head>
+<body>
+  <div class="icon">🍽️</div>
+  <h1>Susan's Dinner Picker</h1>
+  <button onclick="pickDinner()">What’s for dinner?</button>
+  <div id="result"></div>
+
+  <script>
+    const restaurants = [
+      "Top Tenders",
+      "Chicken Maison",
+      "Redondo Beach Brewery",
+      "Rockin’ Brew",
+      "Raising Cane’s",
+      "Jack’s Pizza",
+      "Din Tai Fung",
+      "Mexican Food",
+      "Eatalian",
+      "Soup from the pantry",
+      "Lasagna from the freezer",
+      "Orange chicken from the freezer",
+      "Thai"
+    ];
+
+    let lastPick = null;
+
+    function pickDinner() {
+      let pick;
+      do {
+        pick = restaurants[Math.floor(Math.random() * restaurants.length)];
+      } while (pick === lastPick);
+      lastPick = pick;
+
+      const resultDiv = document.getElementById("result");
+      resultDiv.classList.remove("show");
+      resultDiv.innerText = `Tonight, let’s eat: ${pick}!`;
+      setTimeout(() => resultDiv.classList.add("show"), 100);
+    }
+  </script>
+</body>
+</html>
